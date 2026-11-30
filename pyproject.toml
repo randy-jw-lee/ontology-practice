@@ -1,0 +1,29 @@
+[project]
+name = "ontology-practice"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.14.0",
+    "owlready2>=0.51",
+    "python-dotenv>=1.2.4",
+    "rdflib>=7.6.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["owlready2"]
+ignore_missing_imports = true
